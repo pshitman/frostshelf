@@ -10,7 +10,7 @@
 <p align="center"><b>A lightweight desktop launcher and icon organizer for Windows 10 and 11,<br>with a liquid-glass panel, live wallpaper, transparent taskbar and desktop clock.</b></p>
 
 <p align="center">
-  <a href="#-فارسی">فارسی</a> · <a href="#-dont-trust-it-check-it">Check it with AI</a> · <a href="#-features">Features</a> · <a href="#-install">Install</a> · <a href="#-how-to-use">How to use</a> · <a href="#-faq">FAQ</a> · <a href="media/frostshelf-demo.mp4">Demo video</a>
+  <a href="#-فارسی">فارسی</a> · <a href="#-dont-trust-it-check-it">Check it with AI</a> · <a href="#-features">Features</a> · <a href="#-install">Install</a> · <a href="#-how-to-use">How to use</a> · <a href="#-faq">FAQ</a> · 
 </p>
 
 <p align="center"><img src="media/demo.gif" alt="FrostShelf live wallpaper, clock and transparent taskbar" width="720"></p>
