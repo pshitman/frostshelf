@@ -1,0 +1,30 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup default stable
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frostshelf-exe
+          path: |
+            target/release/frostshelf.exe
+            target/release/frostshelf_tap.dll
+      # Pushing a tag such as v1.0.3 publishes a release that the program can update from.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $version in Cargo.toml" }
+          cd target/release
+          Get-FileHash frostshelf.exe, frostshelf_tap.dll -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS
+          gh release create $env:GITHUB_REF_NAME frostshelf.exe frostshelf_tap.dll SHA256SUMS --repo $env:GITHUB_REPOSITORY --generate-notes
