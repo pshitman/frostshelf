@@ -6,8 +6,8 @@ default-members = [".", "tap"]
 name = "frostshelf"
 version = "1.0.2"
 edition = "2021"
-For updates in local builds, e.g. "https://github.com/pshitman/frostshelf"
-repository = ""
+#For updates in local builds, e.g. "https://github.com/pshitman/frostshelf"
+repository = "https://github.com/pshitman/frostshelf"
 
 [dependencies.windows-sys]
 version = "0.59"
