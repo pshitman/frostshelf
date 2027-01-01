@@ -17,3 +17,6 @@ features = ["Win32_Foundation","Win32_Graphics_Gdi","Win32_Graphics_Dwm","Win32_
 opt-level = 3
 lto = true
 strip = true
+
+[build-dependencies]
+winres = "0.1"
